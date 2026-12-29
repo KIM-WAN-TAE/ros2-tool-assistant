@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc">
+<title id="title">Routing tool requests and measurements</title><desc id="desc">Invalid payloads trigger clarification. No robot command is published.</desc>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#cfdae9"/></pattern><pattern id="tech" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31516d" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="716" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
+<rect x="0" y="0" width="1200" height="716" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.5" />
+<rect x="0" y="0" width="1200" height="116" rx="0" fill="#10223c" stroke="none" stroke-width="1.5" />
+<rect x="0" y="0" width="9" height="116" rx="0" fill="#43dfbd" stroke="none" stroke-width="1.5" />
+<text x="40" y="37" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" fill="#76e5cf" font-weight="700" letter-spacing="1.6" text-anchor="start" data-limit="838">TOOL ASSISTANT   /   ROS 2   /   COMPONENT VIEW</text>
+<text x="38" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="37" fill="#ffffff" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="841">Routing tool requests and measurements</text>
+<g transform="translate(895 0)">
+<rect x="0" y="0" width="305" height="116" rx="0" fill="url(#tech)" stroke="none" stroke-width="1.5" />
+<path d="M56 26L118 15" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 58L118 15" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 90L118 15" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 26L118 43" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 58L118 43" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 90L118 43" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 26L118 73" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 58L118 73" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 90L118 73" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 26L118 101" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 58L118 101" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M56 90L118 101" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 15L180 26" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 43L180 26" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 73L180 26" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 101L180 26" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 15L180 58" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 43L180 58" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 73L180 58" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 101L180 58" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 15L180 90" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 43L180 90" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 73L180 90" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M118 101L180 90" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M180 26L242 43" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M180 58L242 43" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M180 90L242 43" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M180 26L242 73" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M180 58L242 73" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<path d="M180 90L242 73" fill="none" stroke="#74a6cd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<circle cx="56" cy="26" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="56" cy="58" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="56" cy="90" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="118" cy="15" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="118" cy="43" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="118" cy="73" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="118" cy="101" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="180" cy="26" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="180" cy="58" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="180" cy="90" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="242" cy="43" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+<circle cx="242" cy="73" r="5.5" fill="#10223c" stroke="#76e5cf" stroke-width="2.2"/>
+</g>
+<rect x="25" y="140" width="1150" height="207" rx="16" fill="#eaf2ff" stroke="#b2cef3" stroke-width="1.5" />
+<rect x="46" y="155" width="35" height="25" rx="6" fill="#1b5db3" stroke="none" stroke-width="1.5" />
+<text x="63.5" y="173" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
+<text x="93" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#1b5db3" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">USER INPUT AND INTERPRETATION</text>
+<rect x="49" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
+<rect x="49" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
+<g transform="translate(70 213) scale(0.9167)">
+<path d="M3 4h18v13H9l-5 4v-4H3ZM7 9h10M7 13h6" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="102" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">WEB CLIENT</text>
+<text x="70" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Session state</text>
+<text x="70" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">app_node</text>
+<rect x="449" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
+<rect x="449" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
+<g transform="translate(470 213) scale(0.9167)">
+<path d="M2 5h5v5H2ZM2 15h5v5H2ZM17 9h5v6h-5ZM7 7l10 4M7 17l10-4M12 5v14" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="502" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">TOOLCHATENGINE</text>
+<text x="470" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Resolve intent</text>
+<text x="470" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Rules, retrieval and GGUF</text>
+<rect x="849" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
+<rect x="849" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
+<g transform="translate(870 213) scale(0.9167)">
+<path d="M3 4h18v13H9l-5 4v-4H3ZM7 9h10M7 13h6" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="902" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">ROS TEXT NODE</text>
+<text x="870" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Measurement check</text>
+<text x="870" y="299" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/tool_chat/in</text>
+<rect x="25" y="426" width="1150" height="207" rx="16" fill="#e2f6f2" stroke="#9ad8cb" stroke-width="1.5" />
+<rect x="46" y="441" width="35" height="25" rx="6" fill="#007361" stroke="none" stroke-width="1.5" />
+<text x="63.5" y="459" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
+<text x="93" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#007361" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="479">DEDICATED OUTPUT CHANNELS</text>
+<rect x="49" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
+<rect x="49" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
+<g transform="translate(70 499) scale(0.9167)">
+<path d="M4 7h16v13H4ZM12 7V3m-2 0h4M8 12h1m6 0h1m-7 4h6M1 11v5m22-5v5" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="102" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">AIOT CONTROLLER</text>
+<text x="70" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Web commands</text>
+<text x="70" y="585" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/aiot/string/llm_cmd</text>
+<rect x="449" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
+<rect x="449" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
+<g transform="translate(470 499) scale(0.9167)">
+<path d="M12 2l9 4v6q-1 7-9 10-8-3-9-10V6ZM7 12l3 3 7-7" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="502" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">SHARED VALIDATOR</text>
+<text x="470" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Command payload</text>
+<text x="470" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Mode, tool and section</text>
+<rect x="849" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
+<rect x="849" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
+<g transform="translate(870 499) scale(0.9167)">
+<path d="M3 12h5q4 0 4-4t4-4h5m-4-3 4 3-4 3M8 12q4 0 4 4t4 4h5m-4-3 4 3-4 3" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="902" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">ZEUS CONTROLLER</text>
+<text x="870" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Typed ROS topics</text>
+<text x="870" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">String or Float32</text>
+<path d="M351 261L447 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 261) rotate(0.0)" fill="#405573"/>
+<text x="400.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">request</text>
+<path d="M849 261L753 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(753 261) rotate(180.0)" fill="#405573"/>
+<text x="800.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">request</text>
+<path d="M600 326L600 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(600 481) rotate(90.0)" fill="#405573"/>
+<text x="613" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start" data-limit="270">parsed intent</text>
+<path d="M449 547L353 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(353 547) rotate(180.0)" fill="#405573"/>
+<text x="400.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">web</text>
+<path d="M751 547L847 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 547) rotate(0.0)" fill="#405573"/>
+<text x="800.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">command</text>
+<path d="M1000 326L1000 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(1000 481) rotate(90.0)" fill="#405573"/>
+<text x="1013" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start" data-limit="168">length in cm</text>
+<path d="M37 681L82 681" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0L-12 -6L-12 6Z" transform="translate(82 681) rotate(0.0)" fill="#405573"/>
+<text x="94" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start">Data / request</text>
+<text x="1164" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" fill="#142c48" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="890">Invalid payloads trigger clarification. No robot command is published.</text>
+</svg>

@@ -8,6 +8,11 @@ A tool name such as “M3” must not become a length measurement. This project 
 
 Two entry points share command validation. The text node has a dedicated measurement path. The web application tracks session state and uses a separate robot namespace.
 
+[![Routing tool requests and measurements](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["/tool_chat/in"] --> B["ros2_chat_node"]
@@ -21,6 +26,8 @@ G -->|Web request| I["/aiot/string/llm_cmd"]
 G -->|Invalid request| J["Withhold command"]
 ```
 
+</details>
+
 ### Component interfaces
 
 | Component | Input | Output and design decision |
@@ -30,6 +37,11 @@ G -->|Invalid request| J["Withhold command"]
 | [Web application](llm_node/llm_node/app_node.py) | Session and request | Track outstanding tools, validate the command and publish to the AIoT controller. |
 
 ### Text request lifecycle
+
+[![Routing operator input to ROS topics](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
 sequenceDiagram
@@ -50,6 +62,8 @@ sequenceDiagram
         end
     end
 ```
+
+</details>
 
 ## Validate requests without a model
 
