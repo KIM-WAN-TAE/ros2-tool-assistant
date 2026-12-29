@@ -6,24 +6,34 @@
 
 ## System architecture
 
-Two entry points share command validation. The text node has a dedicated measurement path. The web application tracks session state and uses a separate robot namespace.
+A complete length expression bypasses the language model. Both entry points validate tool requests with `command_payload`. The text node publishes to ZEUS and the web app publishes to AIoT.
 
-[![Routing tool requests and measurements](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Text and web command routing](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["/tool_chat/in"] --> B["ros2_chat_node"]
-B --> C{"Complete measurement?"}
-C -->|Yes| D["/zeus/float/length_val"]
-C -->|No| E["ToolChatEngine"]
-F["Web session via app_node"] --> E
-E --> G["Validate mode, tool and section"]
-G -->|Text request| H["/zeus/string/llm_cmd"]
-G -->|Web request| I["/aiot/string/llm_cmd"]
-G -->|Invalid request| J["Withhold command"]
+flowchart TB
+    A(["/tool_chat/in · String"])
+    B(["Web session · Flask · Socket.IO"])
+    C{"ros2_chat_node · parse_length_cm · fullmatch"}
+    D["app_node · Session and active tools"]
+    E(["/zeus/float/length_val · Float32 · cm"])
+    F["ToolChatEngine · parse_and_infer"]
+    G{"command_payload · mode · tool · section"}
+    H(["/zeus/string/llm_cmd · JSON · text node"])
+    I(["Withhold command · Invalid fields"])
+    J(["/aiot/string/llm_cmd · JSON · web app"])
+    A -->|"on_text"| C
+    B -->|"request"| D
+    C -->|"length"| E
+    C -->|"text"| F
+    D -->|"web input"| F
+    F -->|"parsed intent"| G
+    G -->|"text"| H
+    G -->|"invalid"| I
+    G -->|"web"| J
 ```
 
 </details>
@@ -38,29 +48,31 @@ G -->|Invalid request| J["Withhold command"]
 
 ### Text request lifecycle
 
-[![Routing operator input to ROS topics](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+A numeric range causes the callback to publish its midpoint and return immediately. Invalid tool requests only produce a clarification on `/tool_chat/out`.
+
+[![Text callback outcomes](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-sequenceDiagram
-    participant U as Text input
-    participant N as Chat node
-    participant E as ToolChatEngine
-    participant R as ROS topics
-    U->>N: Incoming utterance
-    alt Entire string is a measurement
-        N->>R: Float32 length in cm
-    else Tool or task
-        N->>E: Resolve intent and tool
-        E-->>N: Structured fields
-        alt Payload passes validation
-            N->>R: JSON command and acknowledgement
-        else Missing or invalid fields
-            N->>R: Clarification on /tool_chat/out only
-        end
-    end
+flowchart TB
+    A(["/tool_chat/in · Non-empty String"])
+    B{"parse_length_cm · Entire input is a number or range?"}
+    C(["/zeus/float/length_val · 10-12 cm → 11.0"])
+    D["ToolChatEngine · parse_and_infer"]
+    E{"command_payload · Known mode · tool · section 0–6"}
+    F["/zeus/string/llm_cmd · JSON · mode, tool, section"]
+    G(["No command · Ask for a valid tool or mode"])
+    H(["/tool_chat/out · String · reply"])
+    A -->|"on_text"| B
+    B -->|"full match"| C
+    B -->|"other text"| D
+    D -->|"parsed fields"| E
+    E -->|"valid"| F
+    E -->|"invalid"| G
+    F -->|"acknowledgement"| H
+    G -->|"clarification"| H
 ```
 
 </details>
