@@ -6,7 +6,7 @@
 
 ## System architecture
 
-A complete length expression bypasses the language model. Both entry points validate tool requests with `command_payload`. The text node publishes to ZEUS and the web app publishes to AIoT.
+**Is the user giving a measurement or asking for a tool?** A text input such as “12 cm” goes straight to the length topic. “M3” goes to the tool parser because it contains a letter. Both interfaces validate the command before the text node sends it to ZEUS or the web app sends it to AIoT.
 
 [![Text and web command routing](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -15,25 +15,33 @@ A complete length expression bypasses the language model. Both entry points vali
 
 ```mermaid
 flowchart TB
-    A(["/tool_chat/in · String"])
-    B(["Web session · Flask · Socket.IO"])
-    C{"ros2_chat_node · parse_length_cm · fullmatch"}
-    D["app_node · Session and active tools"]
+    A(["/tool_chat/in · Text message"])
+    B(["Web session · Flask and Socket.IO"])
+    C{"ros2_chat_node · Is the entire message a length?"}
+    D["app_node · Track tools in the current session"]
     E(["/zeus/float/length_val · Float32 · cm"])
-    F["ToolChatEngine · parse_and_infer"]
-    G{"command_payload · mode · tool · section"}
+    F["ToolChatEngine · Identify the requested task"]
+    G{"command_payload · Are the mode, tool and section valid?"}
     H(["/zeus/string/llm_cmd · JSON · text node"])
-    I(["Withhold command · Invalid fields"])
+    I(["Withhold command · Invalid or missing fields"])
     J(["/aiot/string/llm_cmd · JSON · web app"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,F operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class C,G,I decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class E,H,J result
     A -->|"on_text"| C
     B -->|"request"| D
     C -->|"length"| E
-    C -->|"text"| F
-    D -->|"web input"| F
+    C -->|"tool request"| F
+    D -->|"web request"| F
     F -->|"parsed intent"| G
-    G -->|"text"| H
+    G -->|"valid text request"| H
     G -->|"invalid"| I
-    G -->|"web"| J
+    G -->|"valid web request"| J
 ```
 
 </details>
@@ -48,7 +56,7 @@ flowchart TB
 
 ### Text request lifecycle
 
-A numeric range causes the callback to publish its midpoint and return immediately. Invalid tool requests only produce a clarification on `/tool_chat/out`.
+**What happens if a delivery request omits the tool?** The text node asks for clarification on `/tool_chat/out` and sends no robot command. A valid request produces both a command and a reply. A numeric range takes a shorter path and publishes its midpoint.
 
 [![Text callback outcomes](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -59,12 +67,20 @@ A numeric range causes the callback to publish its midpoint and return immediate
 flowchart TB
     A(["/tool_chat/in · Non-empty String"])
     B{"parse_length_cm · Entire input is a number or range?"}
-    C(["/zeus/float/length_val · 10-12 cm → 11.0"])
-    D["ToolChatEngine · parse_and_infer"]
-    E{"command_payload · Known mode · tool · section 0–6"}
+    C(["/zeus/float/length_val · 10–12 cm gives 11.0 cm"])
+    D["ToolChatEngine · Extract mode, tool and section"]
+    E{"command_payload · Known mode and tool · section 0–6"}
     F["/zeus/string/llm_cmd · JSON · mode, tool, section"]
     G(["No command · Ask for a valid tool or mode"])
-    H(["/tool_chat/out · String · reply"])
+    H(["/tool_chat/out · Reply to the user"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,F operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class B,E,G decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class C,H result
     A -->|"on_text"| B
     B -->|"full match"| C
     B -->|"other text"| D

@@ -1,77 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
-<title id="title">Text callback outcomes</title><desc id="desc">A numeric range causes the callback to publish its midpoint and return immediately. Invalid tool requests only produce a clarification on /tool_chat/out.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
+<title id="title">Text callback outcomes</title><desc id="desc">The text node asks for clarification on /tool_chat/out and sends no robot command. A valid request produces both a command and a reply. A numeric range takes a shorter path and publishes its midpoint.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="96" r="3.7" fill="#365573"/>
-<path d="M432 236 L432 244 Q432 256 420 256 L277 256 Q265 256 265 268 L265 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="236" r="3.7" fill="#365573"/>
-<path d="M528 236 L528 244 Q528 256 540 256 L683 256 Q695 256 695 268 L695 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="236" r="3.7" fill="#365573"/>
-<path d="M695 376 L695 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="376" r="3.7" fill="#365573"/>
-<path d="M647 516 L647 524 Q647 536 635 536 L277 536 Q265 536 265 548 L265 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="647" cy="516" r="3.7" fill="#365573"/>
-<path d="M743 516 L743 524 Q743 536 731 536 L707 536 Q695 536 695 548 L695 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="743" cy="516" r="3.7" fill="#365573"/>
-<path d="M265 656 L265 692 Q265 704 277 704 L420 704 Q432 704 432 716 L432 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="656" r="3.7" fill="#365573"/>
-<path d="M695 656 L695 692 Q695 704 683 704 L540 704 Q528 704 528 716 L528 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="656" r="3.7" fill="#365573"/>
-<text x="524" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">on_text</text>
-<text x="265" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">full match</text>
-<text x="695" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">other text</text>
-<text x="761" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">parsed fields</text>
-<text x="265" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">valid</text>
-<text x="695" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">invalid</text>
-<text x="265" y="682" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">acknowledgement</text>
-<text x="695" y="682" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">clarification</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="24" width="440" height="72" rx="36"/>
+<g id="key">
+<rect x="190" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="246.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
+<rect x="311" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="379.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<path d="M455 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
+<text x="563.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check / exception</text>
+<rect x="680" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="743.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
+<path d="M432 292 L432 300 Q432 312 420 312 L277 312 Q265 312 265 324 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="292" r="3.7" fill="#425c75"/>
+<path d="M528 292 L528 300 Q528 312 540 312 L683 312 Q695 312 695 324 L695 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="292" r="3.7" fill="#425c75"/>
+<path d="M695 432 L695 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="432" r="3.7" fill="#425c75"/>
+<path d="M647 572 L647 580 Q647 592 635 592 L277 592 Q265 592 265 604 L265 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="647" cy="572" r="3.7" fill="#425c75"/>
+<path d="M743 572 L743 580 Q743 592 731 592 L707 592 Q695 592 695 604 L695 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="743" cy="572" r="3.7" fill="#425c75"/>
+<path d="M265 712 L265 748 Q265 760 277 760 L420 760 Q432 760 432 772 L432 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="712" r="3.7" fill="#425c75"/>
+<path d="M695 712 L695 748 Q695 760 683 760 L540 760 Q528 760 528 772 L528 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="712" r="3.7" fill="#425c75"/>
+<text x="524" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">on_text</text>
+<text x="265" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">full match</text>
+<text x="695" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">other text</text>
+<text x="761" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">parsed fields</text>
+<text x="265" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">valid</text>
+<text x="695" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">invalid</text>
+<text x="265" y="738" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">acknowledgement</text>
+<text x="695" y="738" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">clarification</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="260" y="80" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">/tool_chat/in</text>
-<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">Non-empty String</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M275 164 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
+<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">/tool_chat/in</text>
+<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Non-empty String</text>
+<g id="node-B" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M275 220 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
 </g>
-<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">parse_length_cm</text>
-<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">Entire input is a number or range?</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="89" y="304" width="352" height="72" rx="36"/>
+<text x="480" y="254" font-size="21" font-weight="700" fill="#7a4505">parse_length_cm</text>
+<text x="480" y="278" font-size="17.5" font-weight="400" fill="#7a4505">Entire input is a number or range?</text>
+<g id="node-C" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="89" y="360" width="352" height="72" rx="36"/>
 </g>
-<text x="265" y="338" font-size="21" font-weight="700" fill="#132f4b">/zeus/float/length_val</text>
-<text x="265" y="362" font-size="17.5" font-weight="400" fill="#284762">10-12 cm → 11.0</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="511" y="304" width="368" height="72" rx="9"/>
+<text x="265" y="394" font-size="21" font-weight="700" fill="#085949">/zeus/float/length_val</text>
+<text x="265" y="418" font-size="17.5" font-weight="400" fill="#085949">10–12 cm gives 11.0 cm</text>
+<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="511" y="360" width="368" height="72" rx="9"/>
 </g>
-<text x="695" y="338" font-size="21" font-weight="700" fill="#132f4b">ToolChatEngine</text>
-<text x="695" y="362" font-size="17.5" font-weight="400" fill="#284762">parse_and_infer</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M534 444 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
+<text x="695" y="394" font-size="21" font-weight="700" fill="#123f77">ToolChatEngine</text>
+<text x="695" y="418" font-size="17.5" font-weight="400" fill="#123f77">Extract mode, tool and section</text>
+<g id="node-E" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M534 500 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
 </g>
-<text x="695" y="478" font-size="21" font-weight="700" fill="#132f4b">command_payload</text>
-<text x="695" y="502" font-size="17.5" font-weight="400" fill="#284762">Known mode · tool · section 0–6</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="584" width="368" height="72" rx="9"/>
+<text x="695" y="534" font-size="21" font-weight="700" fill="#7a4505">command_payload</text>
+<text x="695" y="558" font-size="17.5" font-weight="400" fill="#7a4505">Known mode and tool · section 0–6</text>
+<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="640" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="618" font-size="21" font-weight="700" fill="#132f4b">/zeus/string/llm_cmd</text>
-<text x="265" y="642" font-size="17.5" font-weight="400" fill="#284762">JSON · mode, tool, section</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="584" width="352" height="72" rx="36"/>
+<text x="265" y="674" font-size="21" font-weight="700" fill="#123f77">/zeus/string/llm_cmd</text>
+<text x="265" y="698" font-size="17.5" font-weight="400" fill="#123f77">JSON · mode, tool, section</text>
+<g id="node-G" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<rect x="519" y="640" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="618" font-size="21" font-weight="700" fill="#132f4b">No command</text>
-<text x="695" y="642" font-size="17.5" font-weight="400" fill="#284762">Ask for a valid tool or mode</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="724" width="440" height="72" rx="36"/>
+<text x="695" y="674" font-size="21" font-weight="700" fill="#7a4505">No command</text>
+<text x="695" y="698" font-size="17.5" font-weight="400" fill="#7a4505">Ask for a valid tool or mode</text>
+<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="260" y="780" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="758" font-size="21" font-weight="700" fill="#132f4b">/tool_chat/out</text>
-<text x="480" y="782" font-size="17.5" font-weight="400" fill="#284762">String · reply</text>
+<text x="480" y="814" font-size="21" font-weight="700" fill="#085949">/tool_chat/out</text>
+<text x="480" y="838" font-size="17.5" font-weight="400" fill="#085949">Reply to the user</text>
 </g></svg>
