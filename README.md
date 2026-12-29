@@ -1,14 +1,22 @@
-**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE)　 /　[CI](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/actions/workflows/checks.yml)
+**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/actions/workflows/checks.yml)
 
 # 한국어 공구 전달 도우미 | ROS 2
 
-## 코드 개요
+## 언제 사용하나요?
 
-“니퍼 가져다줘”는 공구 전달 요청이고, “10 점 6 센티”는 측정값입니다. “M3”처럼 숫자가 붙은 공구 이름을 길이로 오인하지 않도록 수치 입력과 작업 명령을 분리했습니다.
+음성이나 웹으로 공구 전달 로봇에 지시할 때 씁니다. 공구 이름에 들어 있는 숫자와 실제 길이를 구별하고, 실행에 필요한 정보가 모였을 때만 제어기에 명령을 보냅니다.
 
-**주요 기여** · 길이 표현은 모델 호출 전에 처리하고 전달 명령은 공구명과 구역을 검증한 후 발행합니다. 별칭과 필수값 누락을 테스트로 확인합니다.
+> **예시** · “M3 가져다줘”의 3은 길이가 아닙니다. `10-12 cm`처럼 단위가 붙은 범위는 중간값인 11 cm로 처리합니다. 공구가 빠진 “가져다줘”에는 어떤 공구인지 다시 묻습니다.
 
-[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [길이 판별](llm_node/llm_node/commands.py#L84-L96) | `parse_length_cm()`이 입력 전체가 숫자나 길이 범위인지 검사합니다. 맞으면 언어 모델을 거치지 않고 길이 토픽으로 보냅니다. |
+| [요청 해석](llm_node/llm_node/llm_inference.py#L446-L514) | 문장에서 동작과 도구를 찾습니다. “니뻐”처럼 다르게 발음한 공구 이름도 `nipper`로 통일합니다. |
+| [명령 검증](llm_node/llm_node/commands.py#L99-L116) | `command_payload()`가 작업 모드와 필수값을 확인합니다. 전달할 도구가 없으면 명령을 발행하지 않습니다. |
+
+**주요 기여** · 길이와 작업 명령의 경로를 나누고 웹·텍스트 입력에서 같은 검증 규칙을 사용하도록 했습니다. 모터 제어는 외부 노드가 담당합니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -54,13 +62,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Text node](llm_node/llm_node/ros2_chat_node.py) | String on `/tool_chat/in` | Only an entire length expression becomes a Float32 measurement. A tool name containing digits stays on the intent path. |
 | [Validator](llm_node/llm_node/commands.py) | Parsed intent | Normalize aliases and reject out-of-range sections. A delivery needs a known tool. |
 | [Web application](llm_node/llm_node/app_node.py) | Session and request | Track outstanding tools, validate the command and publish to the AIoT controller. |
+
+[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
+
+</details>
 
 ### Text request lifecycle
 

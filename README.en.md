@@ -1,14 +1,22 @@
-[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/README.en.md)　 /　[CI](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/actions/workflows/checks.yml)
+[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/ros2-tool-assistant/actions/workflows/checks.yml)
 
 # Korean tool assistant | ROS 2
 
-## Code overview
+## When to use it
 
-A tool name such as “M3” must not become a length measurement. This project separates complete measurement expressions from tool requests and converts structured model output into ROS messages.
+Use this interface to request tools by voice or web input. It distinguishes numbers in tool names from measurements and sends a command only when the robot has enough information.
 
-**Contribution** · The length parser runs before model inference. The command validator normalizes tool aliases and withholds incomplete delivery requests.
+> **Example** · The 3 in “bring M3” belongs to the name. A range such as `10-12 cm` becomes 11 cm. A request to “bring it” without a tool needs clarification.
 
-[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Measure](llm_node/llm_node/commands.py#L84-L96) | `parse_length_cm()` accepts a complete number or range with an optional unit. Valid measurements bypass the language model. |
+| [Interpret](llm_node/llm_node/llm_inference.py#L446-L514) | Extract the action and tool, then normalize spoken aliases such as “니뻐” to `nipper`. |
+| [Validate](llm_node/llm_node/commands.py#L99-L116) | `command_payload()` checks the mode and required fields. A delivery request without a tool produces no robot command. |
+
+**My contribution** · I separated measurements from action requests and shared validation across the web and text paths. A separate controller drives the robot.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -54,13 +62,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Text node](llm_node/llm_node/ros2_chat_node.py) | String on `/tool_chat/in` | Only an entire length expression becomes a Float32 measurement. A tool name containing digits stays on the intent path. |
 | [Validator](llm_node/llm_node/commands.py) | Parsed intent | Normalize aliases and reject out-of-range sections. A delivery needs a known tool. |
 | [Web application](llm_node/llm_node/app_node.py) | Session and request | Track outstanding tools, validate the command and publish to the AIoT controller. |
+
+[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
+
+</details>
 
 ### Text request lifecycle
 
