@@ -25,14 +25,13 @@ setup(
         'numpy',
     ],
     zip_safe=True,
-    maintainer='temp_id',
+    maintainer='KIM-WAN-TAE',
     maintainer_email='kwt9882@naver.com',
     description='ROS2 + Flask-SocketIO web UI node',
     license='MIT',
     entry_points={
         'console_scripts': [
             'ros2_chat_node = llm_node.ros2_chat_node:main',
-            'llm_inference = llm_node.llm_inference:main',
             'tts_node = llm_node.tts_node:main',
             'control_node = llm_node.control_node:main',
             'stt_node = llm_node.stt_node:main',
@@ -40,4 +39,3 @@ setup(
         ],
     },
 )
-

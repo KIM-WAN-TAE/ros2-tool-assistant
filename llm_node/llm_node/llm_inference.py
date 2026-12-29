@@ -21,7 +21,7 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 import numpy as np
 from pydantic import Field, model_validator
 from llama_cpp import Llama
-from langchain.docstore.document import Document
+from langchain_core.documents import Document
 from langchain_community.vectorstores import FAISS
 from langchain_core.retrievers import BaseRetriever
 from langchain_core.embeddings import Embeddings
@@ -107,7 +107,7 @@ class ToolChatEngine:
 
     # ───────── init ─────────
     def __init__(self,
-                 model_path: str = "/home/liw/sllm/models/gemma3-q4_k_m_budda.gguf",
+                 model_path: str = "models/assistant.gguf",
                  mode_rag_jsonl_path: Optional[str] = None,
                  rag_mode_text: Optional[str] = None,
                  faiss_index_path: str = "./faiss_index_mode",
@@ -201,26 +201,16 @@ class ToolChatEngine:
 
         retriever = None
         if self.embeddings:
-            if os.path.exists(self.faiss_index_path):
-                try:
-                    if self.verbose:
-                        print(f"{self.C.GREEN}[*] FAISS 인덱스 로드: {self.faiss_index_path}{self.C.END}")
-                    vectorstore = FAISS.load_local(self.faiss_index_path, self.embeddings, allow_dangerous_deserialization=True)
-                    retriever = vectorstore.as_retriever(search_kwargs={'k': 5})
-                except Exception as e:
-                    if self.verbose:
-                        print(f"{self.C.YELLOW}[!] FAISS 로드 실패: {e}{self.C.END}")
-
-            if retriever is None:
-                if self.verbose:
-                    print(f"{self.C.CYAN}[*] 새 FAISS 인덱스 생성{self.C.END}")
-                if jsonl_path and os.path.isfile(jsonl_path):
-                    docs = self._load_mode_docs_from_jsonl(jsonl_path)
-                else:
-                    docs = [Document(page_content=scenario_text, metadata={"section": "scenario"})]
+            # Rebuild the small rule index from text. Never deserialize a local pickle.
+            if jsonl_path and os.path.isfile(jsonl_path):
+                docs = self._load_mode_docs_from_jsonl(jsonl_path)
+            elif scenario_text:
+                docs = [Document(page_content=scenario_text, metadata={"section": "scenario"})]
+            else:
+                docs = []
+            if docs:
                 vectorstore = FAISS.from_documents(docs, self.embeddings)
-                vectorstore.save_local(self.faiss_index_path)
-                retriever = vectorstore.as_retriever(search_kwargs={'k': 5})
+                retriever = vectorstore.as_retriever(search_kwargs={"k": min(len(docs), 5)})
 
         mode_template = (
             "당신은 사용자 발화로부터 '모드'만 결정하는 시스템입니다.\n"
@@ -236,10 +226,7 @@ class ToolChatEngine:
         if not self.mode_retriever:
             return None
         try:
-            try:
-                docs = self.mode_retriever.invoke(user_text)
-            except Exception:
-                docs = self.mode_retriever.invoke(user_text)
+            docs = self.mode_retriever.invoke(user_text)
             context = "\n\n".join(d.page_content for d in docs)[:4000]
             prompt = self.mode_template.format(context=context, question=user_text)
             raw = self.llm_model.create_completion(

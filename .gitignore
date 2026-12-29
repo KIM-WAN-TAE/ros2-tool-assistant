@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+.vscode/
+.DS_Store
+build/
+devel/
+install/
+log/
+*.gguf
+faiss_index_ros/
+question.wav

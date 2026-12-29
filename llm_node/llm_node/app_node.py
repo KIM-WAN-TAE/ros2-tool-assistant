@@ -29,21 +29,26 @@ from rclpy.executors import MultiThreadedExecutor
 from std_msgs.msg import String, Float32
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, HistoryPolicy
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-# ➕ v5.11 임포트
-from llm_inference import ToolChatEngine  # tool_chat_engine.py
-
+if __package__:
+    from .commands import ALLOWED_MODES, TOOL_EN_MAP, _tool_kr_for_speech, command_payload
+    from .llm_inference import ToolChatEngine
+else:
+    from commands import ALLOWED_MODES, TOOL_EN_MAP, _tool_kr_for_speech, command_payload
+    from llm_inference import ToolChatEngine
 warnings.filterwarnings("ignore", category=UserWarning)
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 # ----- Flask -----
-BASE_DIR = Path("/home/liw/zeus_ws/src/llm_node/llm_node")
+BASE_DIR = Path(__file__).resolve().parent
+if not (BASE_DIR / "templates").is_dir():
+    from ament_index_python.packages import get_package_share_directory
+    BASE_DIR = Path(get_package_share_directory("llm_node"))
 TEMPLATE_DIR = str(BASE_DIR / "templates")
 STATIC_DIR   = str(BASE_DIR / "static")
 
 app = Flask(__name__, template_folder=TEMPLATE_DIR, static_folder=STATIC_DIR, static_url_path="/static")
-socketio = SocketIO(app, async_mode='threading', cors_allowed_origins="*")
+socketio = SocketIO(app, async_mode='threading')
 
 print("TEMPLATE_DIR =", TEMPLATE_DIR)
 print("STATIC_DIR   =", STATIC_DIR)
@@ -55,29 +60,6 @@ QOS_LATCHED = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=10,
 QOS_RELIABLE = QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=10,
                           reliability=ReliabilityPolicy.RELIABLE,
                           durability=DurabilityPolicy.VOLATILE)
-
-# ----- 도구/모드 -----
-NIPPER_SYNS = ["니퍼","니뻐","니빠","롱노즈","롱노즈 플라이어","롱노우즈 플라이어","롱 플라이어","롱플라이어",
-               "needle nose","needle-nose","long nose","long-nose","nipper"]
-TOOL_EN_MAP = {**{k: "nipper" for k in NIPPER_SYNS},
-               "커터":"wire_cutter","와이어 스트리퍼":"wire_stripper","M3 나사":"M3","스탠드":"lamp",
-               "wire_cutter":"wire_cutter","wire_stripper":"wire_stripper","M3":"M3","lamp":"lamp","NONE":"NONE"}
-TOOL_KR_MAP = {"nipper":"니퍼","wire_cutter":"커터","wire_stripper":"와이어 스트리퍼","M3":"M3 나사","lamp":"스탠드","NONE":""}
-
-# ALLOWED_MODES 6개로 유지 (RESET 등은 내부 처리로만 사용)
-ALLOWED_MODES = {"START","DELIVER","RETURN","FINISH","INFO","LIGHT_ON","LIGHT_OFF"}
-
-def _tool_kr_for_speech(tool_en: str) -> str:
-    kr = TOOL_KR_MAP.get(tool_en, tool_en or "")
-    return "엠쓰리 나사" if kr.upper().startswith("M3") else kr
-
-def _has_batchim(k: str) -> bool:
-    if not k: return False
-    ch = k.strip()[-1]; code = ord(ch) - 0xAC00
-    return 0 <= code <= 11171 and (code % 28) != 0
-
-def _eulreul(word: str) -> str: return "을" if _has_batchim(word) else "를"
-
 
 # ----- ROS2 노드 -----
 class WebUINode(Node):
@@ -98,8 +80,8 @@ class WebUINode(Node):
         self.pending_auto_finish_after_return: bool = False  # RETURN 완료 후 자동 FINISH 예정
 
         if not use_external_nodes:
-            self.declare_parameter('model_path', '/home/liw/sllm/models/gemma3-q4_k_m_budda.gguf')
-            self.declare_parameter('mode_rag_jsonl_path', '/home/temp_id/ros2_ws/src/vision_node/rule.jsonl')
+            self.declare_parameter('model_path', os.getenv("MODEL_PATH", "models/assistant.gguf"))
+            self.declare_parameter('mode_rag_jsonl_path', os.getenv("MODE_RAG_JSONL", "rule.jsonl"))
             self.declare_parameter('faiss_index_path', './faiss_index_ros')
             self.declare_parameter('use_gpu_llama', True)
             self.declare_parameter('engine_verbose', True)
@@ -465,12 +447,12 @@ class WebUINode(Node):
                 return {'mode': 'BUSY', 'tool': self.active_tool or "NONE", 'section': self.active_section, 'nlg': speech}
 
             # 3) 모드별 페이로드(Payload) 및 TTS 태스크 생성
-            payload = {
-                "mode": mode,
-                "tool": tool_en,   # (INFO/DELIVER/RETURN 시 사용, 나머지는 "NONE" 가능)
-                "section": section # (LIGHT_ON/LIGHT_OFF 시 사용, 나머지는 0 가능)
-            }
-            
+            payload = command_payload(parsed)
+            if payload is None:
+                speech = "도구와 조명 구역을 확인해 주세요."
+                self._speak(speech)
+                return {"mode": "ERROR", "nlg": speech}
+
             # TTS를 위한 작업 설명 문자열
             speech_task_desc = ""
             if mode == "INFO":
@@ -628,7 +610,7 @@ def main():
     if not init_ros2(use_external_nodes=False):
         print("[오류] ROS2 초기화 실패"); sys.exit(1)
     try:
-        socketio.run(app, host="0.0.0.0", port=5000, debug=True, use_reloader=False)
+        socketio.run(app, host="127.0.0.1", port=5000, debug=False, use_reloader=False)
     except KeyboardInterrupt:
         pass
     finally:
