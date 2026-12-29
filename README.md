@@ -2,7 +2,15 @@
 
 # 한국어 공구 전달 도우미 | ROS 2
 
+## 코드 개요
+
 “니퍼 가져다줘”는 공구 전달 요청이고, “10 점 6 센티”는 측정값입니다. “M3”처럼 숫자가 붙은 공구 이름을 길이로 오인하지 않도록 수치 입력과 작업 명령을 분리했습니다.
+
+**주요 기여** · 길이 표현은 모델 호출 전에 처리하고 전달 명령은 공구명과 구역을 검증한 후 발행합니다. 별칭과 필수값 누락을 테스트로 확인합니다.
+
+[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -93,6 +101,30 @@ flowchart TB
 
 </details>
 
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/ros2-tool-assistant.git
+cd ros2-tool-assistant
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+5개 테스트가 통과하면 `OK`가 표시됩니다. `M3`는 길이가 아니며, `10~12cm`는 11 cm로 처리합니다.
+
+### 실제 구동 조건과 순서
+
+아래 환경변수와 모델을 준비하고 ROS 2 작업 공간에서 `colcon build --packages-select llm_node` 후 `source install/setup.bash`를 실행합니다. `ros2 run llm_node ros2_chat_node`를 켜고 제어기를 분리한 상태에서 `/tool_chat/in`에 길이를 보내 `/zeus/float/length_val`을 확인합니다.
+
 ## 모델을 띄우지 않고 명령 검증하기
 
 첫 번째 None은 길이 해석을 건너뛰었다는 뜻입니다. 마지막 None은 전달할 도구가 없어 발행을 보류한다는 뜻입니다.
@@ -129,9 +161,3 @@ None
 - [텍스트 노드](llm_node/llm_node/ros2_chat_node.py)는 `/tool_chat/in`을 구독하고 `/zeus/string/llm_cmd` 또는 `/zeus/float/length_val`로 분기합니다.
 
 ROS 2 워크스페이스에서 `colcon build --packages-select llm_node` 후 `source install/setup.bash`를 실행합니다. `MODEL_PATH`와 `MODE_RAG_JSONL`을 지정하고 `ros2 run llm_node app_node` 또는 `ros2 run llm_node ros2_chat_node` 중 하나를 실행합니다. 모델과 로봇 컨트롤러는 별도입니다. llama-cpp-python, PyTorch, LangChain, FAISS와 웹 의존성이 필요합니다. 아래 테스트는 규칙과 메시지 형식만 확인합니다.
-
-## 로컬 검증
-
-```bash
-python3 -m unittest discover -s tests -v
-```

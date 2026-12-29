@@ -2,7 +2,15 @@
 
 # Korean tool assistant | ROS 2
 
+## Code overview
+
 A tool name such as “M3” must not become a length measurement. This project separates complete measurement expressions from tool requests and converts structured model output into ROS messages.
+
+**Contribution** · The length parser runs before model inference. The command validator normalizes tool aliases and withholds incomplete delivery requests.
+
+[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -93,6 +101,30 @@ flowchart TB
 
 </details>
 
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/ros2-tool-assistant.git
+cd ros2-tool-assistant
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Expect `OK` after 5 tests. The parser leaves `M3` for intent detection and converts `10~12cm` to 11 cm.
+
+### Run the full workflow
+
+With the model and environment below, run `colcon build --packages-select llm_node`, then `source install/setup.bash` in the ROS 2 workspace. Start `ros2 run llm_node ros2_chat_node` with the controller disconnected. Send a length on `/tool_chat/in` and monitor `/zeus/float/length_val`.
+
 ## Validate requests without a model
 
 The first None leaves M3 for intent processing. The last None withholds a delivery request that lacks a tool.
@@ -129,9 +161,3 @@ The [inference engine](llm_node/llm_node/llm_inference.py) looks for intent in t
 - The [text node](llm_node/llm_node/ros2_chat_node.py) subscribes to `/tool_chat/in` and routes to `/zeus/string/llm_cmd` or `/zeus/float/length_val`.
 
 Build with `colcon build --packages-select llm_node` in a ROS 2 workspace, then run `source install/setup.bash`. Set `MODEL_PATH` and `MODE_RAG_JSONL`. Choose `ros2 run llm_node app_node` or `ros2 run llm_node ros2_chat_node`. Live inference requires a GGUF model, llama-cpp-python, PyTorch, LangChain, FAISS and the web dependencies. The robot controller is external. Tests cover parsing and payload validation.
-
-## Local checks
-
-```bash
-python3 -m unittest discover -s tests -v
-```
