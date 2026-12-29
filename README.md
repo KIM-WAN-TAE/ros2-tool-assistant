@@ -4,6 +4,72 @@
 
 “니퍼 가져다줘”는 공구 전달 요청이고, “10 점 6 센티”는 측정값입니다. “M3”처럼 숫자가 붙은 공구 이름을 길이로 오인하지 않도록 수치 입력과 작업 명령을 분리했습니다.
 
+## System architecture
+
+Two entry points share command validation. The text node has a dedicated measurement path. The web application tracks session state and uses a separate robot namespace.
+
+```mermaid
+flowchart TD
+A["/tool_chat/in"] --> B["ros2_chat_node"]
+B --> C{"Complete measurement?"}
+C -->|Yes| D["/zeus/float/length_val"]
+C -->|No| E["ToolChatEngine"]
+F["Web session via app_node"] --> E
+E --> G["Validate mode, tool and section"]
+G -->|Text request| H["/zeus/string/llm_cmd"]
+G -->|Web request| I["/aiot/string/llm_cmd"]
+G -->|Invalid request| J["Withhold command"]
+```
+
+### Component interfaces
+
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Text node](llm_node/llm_node/ros2_chat_node.py) | String on `/tool_chat/in` | Only an entire length expression becomes a Float32 measurement. A tool name containing digits stays on the intent path. |
+| [Validator](llm_node/llm_node/commands.py) | Parsed intent | Normalize aliases and reject out-of-range sections. A delivery needs a known tool. |
+| [Web application](llm_node/llm_node/app_node.py) | Session and request | Track outstanding tools, validate the command and publish to the AIoT controller. |
+
+### Text request lifecycle
+
+```mermaid
+sequenceDiagram
+    participant U as Text input
+    participant N as Chat node
+    participant E as ToolChatEngine
+    participant R as ROS topics
+    U->>N: Incoming utterance
+    alt Entire string is a measurement
+        N->>R: Float32 length in cm
+    else Tool or task
+        N->>E: Resolve intent and tool
+        E-->>N: Structured fields
+        alt Payload passes validation
+            N->>R: JSON command and acknowledgement
+        else Missing or invalid fields
+            N->>R: Clarification on /tool_chat/out only
+        end
+    end
+```
+
+## 모델을 띄우지 않고 명령 검증하기
+
+첫 번째 None은 길이 해석을 건너뛰었다는 뜻입니다. 마지막 None은 전달할 도구가 없어 발행을 보류한다는 뜻입니다.
+
+```bash
+python3 - <<'PY'
+from llm_node.llm_node.commands import command_payload, parse_length_cm
+print(parse_length_cm("M3"), parse_length_cm("10~12cm"))
+print(command_payload({"mode": "DELIVER", "tool_final": "니뻐"}))
+print(command_payload({"mode": "DELIVER"}))
+PY
+```
+
+```text
+None 11.0
+{'mode': 'DELIVER', 'tool': 'nipper', 'section': 0}
+None
+```
+
 ## 명령 처리
 
 | 입력 | 처리 결과 |
@@ -21,7 +87,6 @@
 - [텍스트 노드](llm_node/llm_node/ros2_chat_node.py)는 `/tool_chat/in`을 구독하고 `/zeus/string/llm_cmd` 또는 `/zeus/float/length_val`로 분기합니다.
 
 ROS 2 워크스페이스에서 `colcon build --packages-select llm_node` 후 `source install/setup.bash`를 실행합니다. `MODEL_PATH`와 `MODE_RAG_JSONL`을 지정하고 `ros2 run llm_node app_node` 또는 `ros2 run llm_node ros2_chat_node` 중 하나를 실행합니다. 모델과 로봇 컨트롤러는 별도입니다. llama-cpp-python, PyTorch, LangChain, FAISS와 웹 의존성이 필요합니다. 아래 테스트는 규칙과 메시지 형식만 확인합니다.
-
 
 ## 로컬 검증
 
