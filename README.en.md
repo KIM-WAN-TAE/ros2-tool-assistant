@@ -22,7 +22,14 @@ Use this interface to request tools by voice or web input. It distinguishes numb
 
 ## System architecture
 
-**Is the user giving a measurement or asking for a tool?** A text input such as “12 cm” goes straight to the length topic. “M3” goes to the tool parser because it contains a letter. Both interfaces validate the command before the text node sends it to ZEUS or the web app sends it to AIoT.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+“Bring the nippers” requests a tool while “12 cm” supplies a measurement. The input type and interface determine which ROS 2 topic receives the result.
+
+1. **Route the text** · Only a complete number or length range on `/tool_chat/in` becomes a centimeter value on `/zeus/float/length_val`. A name like “M3” continues to the intent parser.
+2. **Resolve intent** · Extract task mode, tool and section from text or web requests and normalize tool aliases. The web interface also tracks tools on loan in the session.
+3. **Validate the request** · Check the mode, tool and section range of 0–6. If a delivery has no tool, withhold the command. The text node asks for clarification on `/tool_chat/out`.
+4. **Dispatch to the robot** · The text node publishes validated JSON to `/zeus/string/llm_cmd` and the web app uses `/aiot/string/llm_cmd`. The receiving controller handles tool localization and motion.
 
 [![Text and web command routing](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -62,22 +69,9 @@ flowchart TB
 
 </details>
 
-<details>
-<summary>Component interfaces and source files</summary>
+### Three outcomes for one message
 
-| Component | Input | Output and design decision |
-| --- | --- | --- |
-| [Text node](llm_node/llm_node/ros2_chat_node.py) | String on `/tool_chat/in` | Only an entire length expression becomes a Float32 measurement. A tool name containing digits stays on the intent path. |
-| [Validator](llm_node/llm_node/commands.py) | Parsed intent | Normalize aliases and reject out-of-range sections. A delivery needs a known tool. |
-| [Web application](llm_node/llm_node/app_node.py) | Session and request | Track outstanding tools, validate the command and publish to the AIoT controller. |
-
-[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
-
-</details>
-
-### Text request lifecycle
-
-**What happens if a delivery request omits the tool?** The text node asks for clarification on `/tool_chat/out` and sends no robot command. A valid request produces both a command and a reply. A numeric range takes a shorter path and publishes its midpoint.
+`10-12 cm` publishes the midpoint 11 directly. A delivery with no tool triggers a question. A complete request for nippers sends a command to the controller and an acknowledgment to the user.
 
 [![Text callback outcomes](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -111,6 +105,19 @@ flowchart TB
     F -->|"acknowledgement"| H
     G -->|"clarification"| H
 ```
+
+</details>
+
+<details>
+<summary>Component interfaces and source files</summary>
+
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Text node](llm_node/llm_node/ros2_chat_node.py) | String on `/tool_chat/in` | Only an entire length expression becomes a Float32 measurement. A tool name containing digits stays on the intent path. |
+| [Validator](llm_node/llm_node/commands.py) | Parsed intent | Normalize aliases and reject out-of-range sections. A delivery needs a known tool. |
+| [Web application](llm_node/llm_node/app_node.py) | Session and request | Track outstanding tools, validate the command and publish to the AIoT controller. |
+
+[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
 
 </details>
 

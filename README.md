@@ -18,16 +18,25 @@
 
 **주요 기여** · 길이와 작업 명령의 경로를 나누고 웹·텍스트 입력에서 같은 검증 규칙을 사용하도록 했습니다. 모터 제어는 외부 노드가 담당합니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**Is the user giving a measurement or asking for a tool?** A text input such as “12 cm” goes straight to the length topic. “M3” goes to the tool parser because it contains a letter. Both interfaces validate the command before the text node sends it to ZEUS or the web app sends it to AIoT.
+## 시스템 아키텍처
 
-[![Text and web command routing](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+“니퍼 가져다줘”는 공구 요청이고 “12 cm”는 측정값입니다. 이 노드는 입력의 종류와 출처에 따라 서로 다른 ROS 2 토픽으로 보냅니다.
+
+1. **입력 분류** · 텍스트 노드는 `/tool_chat/in` 전체가 숫자나 길이 범위일 때만 cm 단위 값으로 바꿔 `/zeus/float/length_val`에 보냅니다. “M3”처럼 글자가 섞이면 공구 요청으로 해석을 계속합니다.
+2. **의도 해석** · 텍스트와 웹 요청에서 작업 모드·공구·구역을 찾고 공구 별칭을 같은 이름으로 통일합니다. 웹은 현재 세션에서 빌려 간 공구도 기억합니다.
+3. **명령 검증** · 허용된 모드와 공구인지, 구역 번호가 0–6인지 검사합니다. 전달 요청에 공구가 빠지면 실행 명령을 보류하고 텍스트 노드는 `/tool_chat/out`으로 다시 묻습니다.
+4. **제어기에 전달** · 검증한 JSON을 텍스트 노드는 `/zeus/string/llm_cmd`, 웹은 `/aiot/string/llm_cmd`에 보냅니다. 이후 공구를 찾고 팔을 움직이는 일은 각 로봇의 제어기가 맡습니다.
+
+[![한국어 공구 전달 도우미 | ROS 2 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -62,27 +71,14 @@ flowchart TB
 
 </details>
 
-<details>
-<summary>Component interfaces and source files</summary>
+### 텍스트 한 건이 도착하면
 
-| Component | Input | Output and design decision |
-| --- | --- | --- |
-| [Text node](llm_node/llm_node/ros2_chat_node.py) | String on `/tool_chat/in` | Only an entire length expression becomes a Float32 measurement. A tool name containing digits stays on the intent path. |
-| [Validator](llm_node/llm_node/commands.py) | Parsed intent | Normalize aliases and reject out-of-range sections. A delivery needs a known tool. |
-| [Web application](llm_node/llm_node/app_node.py) | Session and request | Track outstanding tools, validate the command and publish to the AIoT controller. |
+`10-12 cm`는 중간값 11을 바로 보냅니다. “가져다줘”는 공구가 없어 질문만 돌아옵니다. “니퍼 가져다줘”처럼 정보가 충분하면 제어기에는 명령을, 사용자에게는 전달 확인을 보냅니다.
 
-[`commands.py`](llm_node/llm_node/commands.py) · [`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
-
-</details>
-
-### Text request lifecycle
-
-**What happens if a delivery request omits the tool?** The text node asks for clarification on `/tool_chat/out` and sends no robot command. A valid request produces both a command and a reply. A numeric range takes a shorter path and publishes its midpoint.
-
-[![Text callback outcomes](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![텍스트 한 건이 도착하면](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -111,6 +107,19 @@ flowchart TB
     F -->|"acknowledgement"| H
     G -->|"clarification"| H
 ```
+
+</details>
+
+<details>
+<summary>관련 소스와 인터페이스</summary>
+
+| 구성 요소 | 입력 | 처리와 출력 |
+| --- | --- | --- |
+| [텍스트 노드](llm_node/llm_node/ros2_chat_node.py) | 사용자 문자열 | 전체가 길이 표현일 때만 측정값으로 발행합니다. |
+| [검증기](llm_node/llm_node/commands.py) | 해석한 작업과 공구 | 공구 별칭을 통일하고 구역 번호와 필수값을 검사합니다. |
+| [웹 앱](llm_node/llm_node/app_node.py) | 요청과 세션 상태 | 대여 중인 공구를 기억하고 검증한 명령을 AIoT 제어기에 보냅니다. |
+
+[`ros2_chat_node.py`](llm_node/llm_node/ros2_chat_node.py) · [`commands.py`](llm_node/llm_node/commands.py) · [`app_node.py`](llm_node/llm_node/app_node.py)
 
 </details>
 
