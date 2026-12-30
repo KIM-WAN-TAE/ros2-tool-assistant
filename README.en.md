@@ -26,15 +26,20 @@ Use this interface to request tools by voice or web input. It distinguishes numb
 
 “Bring the nippers” requests a tool while “12 cm” supplies a measurement. The input type and interface determine which ROS 2 topic receives the result.
 
+[![ROS 2 · Routing measurements and tool requests](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Route the text** · Only a complete number or length range on `/tool_chat/in` becomes a centimeter value on `/zeus/float/length_val`. A name like “M3” continues to the intent parser.
 2. **Resolve intent** · Extract task mode, tool and section from text or web requests and normalize tool aliases. The web interface also tracks tools on loan in the session.
 3. **Validate the request** · Check the mode, tool and section range of 0–6. If a delivery has no tool, withhold the command. The text node asks for clarification on `/tool_chat/out`.
 4. **Dispatch to the robot** · The text node publishes validated JSON to `/zeus/string/llm_cmd` and the web app uses `/aiot/string/llm_cmd`. The receiving controller handles tool localization and motion.
 
-[![Text and web command routing](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -73,10 +78,10 @@ flowchart TB
 
 `10-12 cm` publishes the midpoint 11 directly. A delivery with no tool triggers a question. A complete request for nippers sends a command to the controller and an acknowledgment to the user.
 
-[![Text callback outcomes](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ROS 2 · Three outcomes from one chat input](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB

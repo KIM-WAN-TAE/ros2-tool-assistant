@@ -28,15 +28,20 @@
 
 “니퍼 가져다줘”는 공구 요청이고 “12 cm”는 측정값입니다. 이 노드는 입력의 종류와 출처에 따라 서로 다른 ROS 2 토픽으로 보냅니다.
 
+[![ROS 2 · 길이와 공구 요청을 구분하는 방법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **입력 분류** · 텍스트 노드는 `/tool_chat/in` 전체가 숫자나 길이 범위일 때만 cm 단위 값으로 바꿔 `/zeus/float/length_val`에 보냅니다. “M3”처럼 글자가 섞이면 공구 요청으로 해석을 계속합니다.
 2. **의도 해석** · 텍스트와 웹 요청에서 작업 모드·공구·구역을 찾고 공구 별칭을 같은 이름으로 통일합니다. 웹은 현재 세션에서 빌려 간 공구도 기억합니다.
 3. **명령 검증** · 허용된 모드와 공구인지, 구역 번호가 0–6인지 검사합니다. 전달 요청에 공구가 빠지면 실행 명령을 보류하고 텍스트 노드는 `/tool_chat/out`으로 다시 묻습니다.
 4. **제어기에 전달** · 검증한 JSON을 텍스트 노드는 `/zeus/string/llm_cmd`, 웹은 `/aiot/string/llm_cmd`에 보냅니다. 이후 공구를 찾고 팔을 움직이는 일은 각 로봇의 제어기가 맡습니다.
 
-[![한국어 공구 전달 도우미 | ROS 2 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -75,10 +80,10 @@ flowchart TB
 
 `10-12 cm`는 중간값 11을 바로 보냅니다. “가져다줘”는 공구가 없어 질문만 돌아옵니다. “니퍼 가져다줘”처럼 정보가 충분하면 제어기에는 명령을, 사용자에게는 전달 확인을 보냅니다.
 
-[![텍스트 한 건이 도착하면](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ROS 2 · 같은 채팅창에서 갈라지는 세 경로](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
