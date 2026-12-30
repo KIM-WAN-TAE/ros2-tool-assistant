@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="474" viewBox="0 0 920 474" role="img" aria-labelledby="title desc" xml:lang="ko" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
 <title id="title">ROS 2 · 입력에 따른 측정값 전달, 재질문, 명령 발행</title><desc id="desc">입력 문장 · 판단 근거 · 전달 결과 · “10–12 cm” · 범위 입력 · 길이만 입력 · 범위의 중간값 계산 · 11 cm 전달 · length_val · “가져다줘” · 전달 요청 · 공구 이름 누락 · 명령 전송 보류 · 어떤 공구인가요? · 사용자에게 재질문 · “니퍼 가져다줘” · 전달 요청 · 공구와 모드 확인 · 허용 구역 0–6 확인 · 제어기에 명령 전달 · JSON과 확인 답변</desc>
-<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c5a8c"/></marker></defs>
 <rect x="0" y="0" width="920" height="474" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="30" y="48" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="770">입력에 따른 측정값 전달, 재질문, 명령 발행</text>
-<text x="890" y="47" font-size="20" fill="#415f7d" text-anchor="end" font-weight="700" data-max="63">ROS 2</text>
-<path d="M30 67H890" fill="none" stroke="#dae4ed" stroke-width="2.6" stroke-linejoin="round"/>
-<text x="162" y="114" font-size="21" fill="#3c526b" text-anchor="middle" font-weight="700" data-max="266">입력 문장</text>
-<text x="461" y="114" font-size="21" fill="#3c526b" text-anchor="middle" font-weight="700" data-max="266">판단 근거</text>
-<text x="760" y="114" font-size="21" fill="#3c526b" text-anchor="middle" font-weight="700" data-max="266">전달 결과</text>
-<rect x="25" y="136" width="273" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="161" y="173" font-size="22" fill="#182e45" text-anchor="middle" font-weight="700" data-max="255">“10–12 cm”</text>
-<text x="161" y="202" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">범위 입력</text>
-<path d="M299 180h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="324" y="136" width="273" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="460" y="173" font-size="22" fill="#163e75" text-anchor="middle" font-weight="700" data-max="255">길이만 입력</text>
-<text x="460" y="202" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">범위의 중간값 계산</text>
-<path d="M598 180h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="623" y="136" width="273" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="759" y="173" font-size="22" fill="#075746" text-anchor="middle" font-weight="700" data-max="255">11 cm 전달</text>
-<text x="759" y="202" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">length_val</text>
-<rect x="25" y="245" width="273" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="161" y="282" font-size="22" fill="#182e45" text-anchor="middle" font-weight="700" data-max="255">“가져다줘”</text>
-<text x="161" y="311" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">전달 요청</text>
-<path d="M299 289h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="324" y="245" width="273" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
-<text x="460" y="282" font-size="22" fill="#754107" text-anchor="middle" font-weight="700" data-max="255">공구 이름 누락</text>
-<text x="460" y="311" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">명령 전송 보류</text>
-<path d="M598 289h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="623" y="245" width="273" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
-<text x="759" y="282" font-size="22" fill="#754107" text-anchor="middle" font-weight="700" data-max="255">어떤 공구인가요?</text>
-<text x="759" y="311" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">사용자에게 재질문</text>
-<rect x="25" y="354" width="273" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
-<text x="161" y="391" font-size="22" fill="#182e45" text-anchor="middle" font-weight="700" data-max="255">“니퍼 가져다줘”</text>
-<text x="161" y="420" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">전달 요청</text>
-<path d="M299 398h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="324" y="354" width="273" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="460" y="391" font-size="22" fill="#163e75" text-anchor="middle" font-weight="700" data-max="255">공구와 모드 확인</text>
-<text x="460" y="420" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">허용 구역 0–6 확인</text>
-<path d="M598 398h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="623" y="354" width="273" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
-<text x="759" y="391" font-size="22" fill="#075746" text-anchor="middle" font-weight="700" data-max="255">제어기에 명령 전달</text>
-<text x="759" y="420" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">JSON과 확인 답변</text>
+<text x="30" y="48" font-size="28" fill="#152b42" text-anchor="start" font-weight="700" data-max="770">입력에 따른 측정값 전달, 재질문, 명령 발행</text>
+<text x="890" y="47" font-size="20" fill="#2c5a8c" text-anchor="end" font-weight="700" data-max="63">ROS 2</text>
+<path d="M30 67H890" fill="none" stroke="#cdddef" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="162" y="114" font-size="21" fill="#1f3f61" text-anchor="middle" font-weight="700" data-max="266">입력 문장</text>
+<text x="461" y="114" font-size="21" fill="#1f3f61" text-anchor="middle" font-weight="700" data-max="266">판단 근거</text>
+<text x="760" y="114" font-size="21" fill="#1f3f61" text-anchor="middle" font-weight="700" data-max="266">전달 결과</text>
+<rect x="25" y="136" width="273" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="161" y="173" font-size="22" fill="#18324e" text-anchor="middle" font-weight="700" data-max="255">“10–12 cm”</text>
+<text x="161" y="202" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="250">범위 입력</text>
+<path d="M299 180h22" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="324" y="136" width="273" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="460" y="173" font-size="22" fill="#18324e" text-anchor="middle" font-weight="700" data-max="255">길이만 입력</text>
+<text x="460" y="202" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="250">범위의 중간값 계산</text>
+<path d="M598 180h22" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="623" y="136" width="273" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="759" y="173" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="255">11 cm 전달</text>
+<text x="759" y="202" font-size="19" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="250">length_val</text>
+<rect x="25" y="245" width="273" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="161" y="282" font-size="22" fill="#18324e" text-anchor="middle" font-weight="700" data-max="255">“가져다줘”</text>
+<text x="161" y="311" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="250">전달 요청</text>
+<path d="M299 289h22" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="324" y="245" width="273" height="88" rx="8" fill="#bdd3ea" stroke="#3c7bbe" stroke-width="1.6"/>
+<text x="460" y="282" font-size="22" fill="#162d46" text-anchor="middle" font-weight="700" data-max="255">공구 이름 누락</text>
+<text x="460" y="311" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="250">명령 전송 보류</text>
+<path d="M598 289h22" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="623" y="245" width="273" height="88" rx="8" fill="#bdd3ea" stroke="#3c7bbe" stroke-width="1.6"/>
+<text x="759" y="282" font-size="22" fill="#162d46" text-anchor="middle" font-weight="700" data-max="255">어떤 공구인가요?</text>
+<text x="759" y="311" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="250">사용자에게 재질문</text>
+<rect x="25" y="354" width="273" height="88" rx="8" fill="#f3f7fb" stroke="#96b9de" stroke-width="1.6"/>
+<text x="161" y="391" font-size="22" fill="#18324e" text-anchor="middle" font-weight="700" data-max="255">“니퍼 가져다줘”</text>
+<text x="161" y="420" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="250">전달 요청</text>
+<path d="M299 398h22" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="324" y="354" width="273" height="88" rx="8" fill="#e0eaf5" stroke="#709fd2" stroke-width="1.6"/>
+<text x="460" y="391" font-size="22" fill="#18324e" text-anchor="middle" font-weight="700" data-max="255">공구와 모드 확인</text>
+<text x="460" y="420" font-size="19" fill="#1f3f61" text-anchor="middle" font-weight="400" data-max="250">허용 구역 0–6 확인</text>
+<path d="M598 398h22" fill="none" stroke="#2c5a8c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="623" y="354" width="273" height="88" rx="8" fill="#22466d" stroke="#22466d" stroke-width="1.6"/>
+<text x="759" y="391" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700" data-max="255">제어기에 명령 전달</text>
+<text x="759" y="420" font-size="19" fill="#e8eff8" text-anchor="middle" font-weight="400" data-max="250">JSON과 확인 답변</text>
 </svg>
