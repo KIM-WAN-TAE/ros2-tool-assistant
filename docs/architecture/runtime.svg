@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="474" viewBox="0 0 920 474" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
-<title id="title">ROS 2 · Three outcomes from one chat input</title><desc id="desc">Message · Reason · Result · “10–12 cm” · A numeric range · Length only · Take the midpoint · Send 11 cm · length_val · “Bring it” · Delivery request · Tool missing · Withhold command · Which tool? · Ask the user · “Bring the nippers” · Delivery request · Tool identified · Request is valid · Send a command · JSON and confirmation</desc>
+<title id="title">ROS 2 · Measurements, clarifications and tool commands</title><desc id="desc">Message · Reason · Result · “10–12 cm” · Length range · Length only · Take the midpoint · Send 11 cm · length_val · “Bring it” · Delivery request · Tool missing · Withhold command · Which tool? · Ask the user · “Bring the nippers” · Delivery request · Tool and mode valid · Section is in range · Send a command · JSON and confirmation</desc>
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
-<rect x="0" y="0" width="920" height="474" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
-<rect x="26" y="23" width="89" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
-<text x="70.5" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="73">ROS 2</text>
-<text x="134" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="753">Three outcomes from one chat input</text>
+<rect x="0" y="0" width="920" height="474" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="30" y="48" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="770">Measurements, clarifications and tool commands</text>
+<text x="890" y="47" font-size="20" fill="#415f7d" text-anchor="end" font-weight="700" data-max="63">ROS 2</text>
+<path d="M30 67H890" fill="none" stroke="#dae4ed" stroke-width="2.6" stroke-linejoin="round"/>
 <text x="162" y="114" font-size="21" fill="#3c526b" text-anchor="middle" font-weight="700" data-max="266">Message</text>
 <text x="461" y="114" font-size="21" fill="#3c526b" text-anchor="middle" font-weight="700" data-max="266">Reason</text>
 <text x="760" y="114" font-size="21" fill="#3c526b" text-anchor="middle" font-weight="700" data-max="266">Result</text>
-<rect x="25" y="136" width="273" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<rect x="25" y="136" width="273" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
 <text x="161" y="173" font-size="22" fill="#182e45" text-anchor="middle" font-weight="700" data-max="255">“10–12 cm”</text>
-<text x="161" y="202" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">A numeric range</text>
+<text x="161" y="202" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Length range</text>
 <path d="M299 180h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="324" y="136" width="273" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<rect x="324" y="136" width="273" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
 <text x="460" y="173" font-size="22" fill="#163e75" text-anchor="middle" font-weight="700" data-max="255">Length only</text>
 <text x="460" y="202" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Take the midpoint</text>
 <path d="M598 180h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="623" y="136" width="273" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<rect x="623" y="136" width="273" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
 <text x="759" y="173" font-size="22" fill="#075746" text-anchor="middle" font-weight="700" data-max="255">Send 11 cm</text>
 <text x="759" y="202" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">length_val</text>
-<rect x="25" y="245" width="273" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<rect x="25" y="245" width="273" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
 <text x="161" y="282" font-size="22" fill="#182e45" text-anchor="middle" font-weight="700" data-max="255">“Bring it”</text>
 <text x="161" y="311" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Delivery request</text>
 <path d="M299 289h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="324" y="245" width="273" height="88" rx="12" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
+<rect x="324" y="245" width="273" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
 <text x="460" y="282" font-size="22" fill="#754107" text-anchor="middle" font-weight="700" data-max="255">Tool missing</text>
 <text x="460" y="311" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Withhold command</text>
 <path d="M598 289h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="623" y="245" width="273" height="88" rx="12" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
+<rect x="623" y="245" width="273" height="88" rx="8" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
 <text x="759" y="282" font-size="22" fill="#754107" text-anchor="middle" font-weight="700" data-max="255">Which tool?</text>
 <text x="759" y="311" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Ask the user</text>
-<rect x="25" y="354" width="273" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<rect x="25" y="354" width="273" height="88" rx="8" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
 <text x="161" y="391" font-size="22" fill="#182e45" text-anchor="middle" font-weight="700" data-max="255">“Bring the nippers”</text>
 <text x="161" y="420" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Delivery request</text>
 <path d="M299 398h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="324" y="354" width="273" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
-<text x="460" y="391" font-size="22" fill="#163e75" text-anchor="middle" font-weight="700" data-max="255">Tool identified</text>
-<text x="460" y="420" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Request is valid</text>
+<rect x="324" y="354" width="273" height="88" rx="8" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<text x="460" y="391" font-size="22" fill="#163e75" text-anchor="middle" font-weight="700" data-max="255">Tool and mode valid</text>
+<text x="460" y="420" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">Section is in range</text>
 <path d="M598 398h22" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="623" y="354" width="273" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<rect x="623" y="354" width="273" height="88" rx="8" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
 <text x="759" y="391" font-size="22" fill="#075746" text-anchor="middle" font-weight="700" data-max="255">Send a command</text>
 <text x="759" y="420" font-size="19" fill="#425c73" text-anchor="middle" font-weight="400" data-max="250">JSON and confirmation</text>
 </svg>

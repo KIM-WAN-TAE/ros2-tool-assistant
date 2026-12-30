@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-“니퍼 가져다줘”는 공구 요청이고 “12 cm”는 측정값입니다. 이 노드는 입력의 종류와 출처에 따라 서로 다른 ROS 2 토픽으로 보냅니다.
+텍스트 전체가 숫자나 길이 범위에 해당할 때만 측정값으로 보냅니다. 예를 들어 **M3**는 공구 이름으로 처리합니다. 공구 전달 요청에 이름이 빠졌다면 제어기에 명령을 보내기 전에 사용자에게 다시 묻습니다.
 
-[![ROS 2 · 길이와 공구 요청을 구분하는 방법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ROS 2 · 길이 입력과 공구 명령의 분리](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
@@ -80,7 +80,7 @@ flowchart TB
 
 `10-12 cm`는 중간값 11을 바로 보냅니다. “가져다줘”는 공구가 없어 질문만 돌아옵니다. “니퍼 가져다줘”처럼 정보가 충분하면 제어기에는 명령을, 사용자에게는 전달 확인을 보냅니다.
 
-[![ROS 2 · 같은 채팅창에서 갈라지는 세 경로](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
+[![ROS 2 · 입력에 따른 측정값 전달, 재질문, 명령 발행](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
 <summary>세부 처리 흐름 보기 · Mermaid</summary>

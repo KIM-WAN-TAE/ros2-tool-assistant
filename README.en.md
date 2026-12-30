@@ -24,9 +24,9 @@ Use this interface to request tools by voice or web input. It distinguishes numb
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-“Bring the nippers” requests a tool while “12 cm” supplies a measurement. The input type and interface determine which ROS 2 topic receives the result.
+Only a full numeric or range match is treated as a measurement. The parser keeps **M3** intact as a tool name. If a delivery request omits the tool, the text node asks for clarification before sending any command.
 
-[![ROS 2 · Routing measurements and tool requests](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ROS 2 · Separating measurements from tool commands](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
@@ -78,7 +78,7 @@ flowchart TB
 
 `10-12 cm` publishes the midpoint 11 directly. A delivery with no tool triggers a question. A complete request for nippers sends a command to the controller and an acknowledgment to the user.
 
-[![ROS 2 · Three outcomes from one chat input](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ROS 2 · Measurements, clarifications and tool commands](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
 <summary>View detailed flow · Mermaid</summary>
